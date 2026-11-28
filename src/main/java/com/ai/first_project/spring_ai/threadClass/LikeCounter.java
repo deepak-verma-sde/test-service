@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class LikeCounter {
-	AtomicReference<Integer> count = new AtomicReference<>();
+	AtomicReference<Integer> count = new AtomicReference<>(0);
 
 	public void like() {
 		Integer currentCount;

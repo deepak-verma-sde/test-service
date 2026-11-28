@@ -22,16 +22,29 @@ public class ChatController {
 	public ChatController(ChatClient.Builder builder) {
 		this.chatClient = builder.build();
 	}
+//	
+//	@GetMapping("/like")
+//	public ResponseEntity<Object> chat(@RequestParam("q") String question) throws InterruptedException {
+//		
+////		var result = chatClient.prompt(question).call().content();
+//		
+//		likeCounter.like();
+//				
+//		return ResponseEntity.ok("Success");
+//		
+//	}
+	
+	
 	
 	@GetMapping("/like")
-	public ResponseEntity<Object> chat(@RequestParam("q") String question) throws InterruptedException {
+	public ResponseEntity<Object> chat() throws InterruptedException {
 		
-//		var result = chatClient.prompt(question).call().content();
 		
 		likeCounter.like();
 				
-		return ResponseEntity.ok("Success");
+		return ResponseEntity.ok(likeCounter.getLike());
 		
 	}
+
 
 }
