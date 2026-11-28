@@ -42,7 +42,7 @@ pipeline {
             }
         }
 
-        stage('Deploy API Gateway') {
+        stage('Deploy Test Service') {
             steps {
                 sh '''
                     docker pull "$DOCKER_IMAGE"
