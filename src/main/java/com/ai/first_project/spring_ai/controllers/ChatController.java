@@ -39,7 +39,7 @@ public class ChatController {
 	@GetMapping("/like")
 	public ResponseEntity<Object> chat() throws InterruptedException {
 		
-		
+		  
 		likeCounter.like();
 				
 		return ResponseEntity.ok(likeCounter.getLike());
