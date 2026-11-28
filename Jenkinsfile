@@ -42,31 +42,6 @@ pipeline {
             }
         }
 
-        stage('Docker Login & Push') {
-            steps {
-                withCredentials([
-                    usernamePassword(
-                        credentialsId: 'dockerhub',
-                        usernameVariable: 'DOCKER_USERNAME',
-                        passwordVariable: 'DOCKER_PASSWORD'
-                    )
-                ]) {
-
-                    sh '''
-                        set +x
-
-                        echo "$DOCKER_PASSWORD" | docker login \
-                            -u "$DOCKER_USERNAME" \
-                            --password-stdin
-
-                        docker push "$DOCKER_IMAGE"
-
-                        docker logout
-                    '''
-                }
-            }
-        }
-
         stage('Deploy API Gateway') {
             steps {
                 sh '''
