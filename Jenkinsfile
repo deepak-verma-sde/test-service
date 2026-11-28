@@ -1,15 +1,14 @@
 
 pipeline {
-
     agent any
 
     options {
         timestamps()
         timeout(time: 20, unit: 'MINUTES')
+        skipDefaultCheckout(true)
     }
 
     environment {
-
         DOCKER_IMAGE = 'deepak2222002/test-service:1.0'
         CONTAINER_NAME = 'test-service'
         DOCKER_NETWORK = 'db-network'
@@ -23,6 +22,11 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
+
+                sh '''
+                    echo "Latest GitHub commit:"
+                    git log -1 --oneline
+                '''
             }
         }
 
@@ -30,6 +34,9 @@ pipeline {
             steps {
                 sh '''
                     mvn clean package -DskipTests
+
+                    echo "Generated JAR:"
+                    ls -lh target/*.jar
                 '''
             }
         }
@@ -38,6 +45,9 @@ pipeline {
             steps {
                 sh '''
                     docker build -t "$DOCKER_IMAGE" .
+
+                    echo "Locally built Docker image:"
+                    docker images "$DOCKER_IMAGE"
                 '''
             }
         }
@@ -45,13 +55,17 @@ pipeline {
         stage('Deploy Test Service') {
             steps {
                 sh '''
-                    docker pull "$DOCKER_IMAGE"
-
-                    docker rm -f "$CONTAINER_NAME" || true
+                    echo "Checking Docker network..."
 
                     docker network inspect "$DOCKER_NETWORK" \
                         >/dev/null 2>&1 || \
                     docker network create "$DOCKER_NETWORK"
+
+                    echo "Removing old container..."
+
+                    docker rm -f "$CONTAINER_NAME" || true
+
+                    echo "Starting new container using local image..."
 
                     docker run -d \
                         --name "$CONTAINER_NAME" \
@@ -66,30 +80,34 @@ pipeline {
         stage('Verify Deployment') {
             steps {
                 sh '''
-                    echo "Checking Test Service container..."
-
-                    docker ps --filter "name=$CONTAINER_NAME"
-
+                    echo "Waiting for application startup..."
                     sleep 10
 
-                    docker inspect \
-                        -f '{{.State.Status}}' "$CONTAINER_NAME"
+                    STATUS=$(docker inspect \
+                        -f '{{.State.Status}}' "$CONTAINER_NAME")
 
-                    echo "Test Service logs:"
+                    echo "Container status: $STATUS"
+
+                    if [ "$STATUS" != "running" ]; then
+                        echo "Application failed to start!"
+                        docker logs "$CONTAINER_NAME"
+                        exit 1
+                    fi
+
+                    echo "Running container:"
+                    docker ps --filter "name=$CONTAINER_NAME"
+
+                    echo "Application logs:"
                     docker logs --tail 50 "$CONTAINER_NAME"
-
-                    echo "Checking service configurations:"
-
                 '''
             }
         }
     }
 
     post {
-
         success {
-            echo 'test-service deployed successfully!'
-            echo 'test-service Port: 8098'
+            echo 'Test Service deployed successfully!'
+            echo 'Test Service Port: 8098'
         }
 
         failure {
