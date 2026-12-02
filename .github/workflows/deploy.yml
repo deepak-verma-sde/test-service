@@ -48,7 +48,7 @@ jobs:
             docker pull ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}:2.0
             docker stop ${{ env.IMAGE_NAME }} || true
             docker rm ${{ env.IMAGE_NAME }} || true
-            docker run -d --name ${{ env.IMAGE_NAME }} -p 8098:8098 ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}
+            docker run -d --name ${{ env.IMAGE_NAME }} -p 8098:8098 ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}:2.0
             docker image prune -f
 
 
