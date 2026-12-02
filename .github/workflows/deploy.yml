@@ -3,7 +3,7 @@ name: microservice build an deployment
 on:
   push:
     branches:
-      -main
+      - main
 
 env:
   IMAGE_NAME: test-service
