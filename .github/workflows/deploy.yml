@@ -41,9 +41,9 @@ jobs:
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v0.1.6
         with:
-          host: ${{ secrets.EC2-HOST }}
-          username: ${{ secrets.EC2-SSH-USER }}
-          key: ${{ secrets.EC2-SSh-KEY }}
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_SSH_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
           script: |
             docker pull ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}:2.0
             docker stop ${{ env.IMAGE_NAME }} || true
