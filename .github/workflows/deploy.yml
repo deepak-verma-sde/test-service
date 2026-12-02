@@ -39,7 +39,7 @@ jobs:
         run: docker push ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}:2.0
 
       - name: Deploy to EC2
-        uses: appleboy/ssh-action@v1
+        uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_SSH_USER }}
