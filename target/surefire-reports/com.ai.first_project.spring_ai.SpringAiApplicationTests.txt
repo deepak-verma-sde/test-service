@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.ai.first_project.spring_ai.SpringAiApplicationTests
--------------------------------------------------------------------------------
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.99 s -- in com.ai.first_project.spring_ai.SpringAiApplicationTests
