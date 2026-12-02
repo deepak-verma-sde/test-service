@@ -21,7 +21,7 @@ jobs:
         with: 
          distribution: temurin
          java-version: '21'
-         run: java --version
+         run: java -version
 
       - name: Build Jar file
         run: mvn clean package -DskipTests
@@ -39,7 +39,7 @@ jobs:
         run: docker push ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}:2.0
 
       - name: Deploy to EC2
-        uses: appleboy/ssh-action@v0.1.6
+        uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_SSH_USER }}
@@ -48,7 +48,7 @@ jobs:
             docker pull ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}:2.0
             docker stop ${{ env.IMAGE_NAME }} || true
             docker rm ${{ env.IMAGE_NAME }} || true
-            docker run -d --name ${{ env.IMAGE_NAME }} -p 8098:8098 ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}:2.0
+            docker run -d --name ${{ env.IMAGE_NAME }} -p 8098:8098 ${{ secrets.DOCKER_USERNAME}}/${{ env.IMAGE_NAME }}
             docker image prune -f
 
 
