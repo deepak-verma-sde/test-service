@@ -1,4 +1,4 @@
-# Created at 2026-11-28T12:41:32.992
+# Created at 2026-12-01T15:16:18.104
 Boot Manifest-JAR contains absolute paths in classpath 'D:\Spring Ai Project\spring-ai\target\test-classes'
 Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
 'other' has different root
